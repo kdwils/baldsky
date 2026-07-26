@@ -2,7 +2,7 @@
 
 A Bluesky custom feed generator that watches the firehose and filters posts into feeds based on keyword matching.
 
-Right now it runs one feed -- `Bald Things`.
+Right now it runs one feed -- `Bald Skye`.
 
 Posts are filtered through a pipeline: DID blocklist, optional media/language requirements, then a two-tier keyword system where some terms match on their own and others (like "bald") need a context word (like "shave" or "scalp") to also be present. Exclude keywords filter out false positives like "bald eagle" or "lawn".
 
