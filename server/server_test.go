@@ -705,7 +705,7 @@ func TestHandleGetFeedMetrics(t *testing.T) {
 		ms := feed.NewMetricsService(q, 10)
 
 		now := "2024-01-01T00:00:00Z"
-		q.EXPECT().GetFeedStats(gomock.Any(), "my-feed").Return(gen.FeedStat{
+		q.EXPECT().GetFeedStats(gomock.Any(), "my-feed").Return(gen.GetFeedStatsRow{
 			FeedName:   "my-feed",
 			TotalViews: 100,
 			LastViewedAt: sql.NullString{
@@ -742,7 +742,7 @@ func TestHandleGetFeedMetrics(t *testing.T) {
 		q := feedmocks.NewMockQuerier(ctrl)
 		ms := feed.NewMetricsService(q, 10)
 
-		q.EXPECT().GetFeedStats(gomock.Any(), "my-feed").Return(gen.FeedStat{}, sql.ErrNoRows)
+		q.EXPECT().GetFeedStats(gomock.Any(), "my-feed").Return(gen.GetFeedStatsRow{}, sql.ErrNoRows)
 
 		srv := New(8080, slog.Default(), nil, &mockPingDB{}, "test-token", NewRateLimiter(100, 200, 3*time.Minute), WithFirehose(&mockFirehose{connected: true}), WithMetrics(ms))
 
