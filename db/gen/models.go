@@ -6,22 +6,119 @@ package gen
 
 import (
 	"database/sql"
+	"database/sql/driver"
+	"fmt"
+	"time"
+
+	"github.com/google/uuid"
 )
 
-type FeedStat struct {
+type KeywordType string
+
+const (
+	KeywordTypePrimary        KeywordType = "primary"
+	KeywordTypeExclude        KeywordType = "exclude"
+	KeywordTypeContextKeyword KeywordType = "context_keyword"
+	KeywordTypeContextWord    KeywordType = "context_word"
+)
+
+func (e *KeywordType) Scan(src interface{}) error {
+	switch s := src.(type) {
+	case []byte:
+		*e = KeywordType(s)
+	case string:
+		*e = KeywordType(s)
+	default:
+		return fmt.Errorf("unsupported scan type for KeywordType: %T", src)
+	}
+	return nil
+}
+
+type NullKeywordType struct {
+	KeywordType KeywordType `json:"keyword_type"`
+	Valid       bool        `json:"valid"` // Valid is true if KeywordType is not NULL
+}
+
+// Scan implements the Scanner interface.
+func (ns *NullKeywordType) Scan(value interface{}) error {
+	if value == nil {
+		ns.KeywordType, ns.Valid = "", false
+		return nil
+	}
+	ns.Valid = true
+	return ns.KeywordType.Scan(value)
+}
+
+// Value implements the driver Valuer interface.
+func (ns NullKeywordType) Value() (driver.Value, error) {
+	if !ns.Valid {
+		return nil, nil
+	}
+	return string(ns.KeywordType), nil
+}
+
+type Pipeline struct {
+	ID             uuid.UUID      `json:"id"`
+	UserID         uuid.UUID      `json:"user_id"`
+	ShortName      string         `json:"short_name"`
+	DisplayName    string         `json:"display_name"`
+	Description    string         `json:"description"`
+	CollectionName string         `json:"collection_name"`
+	LinkLabel      string         `json:"link_label"`
+	LinkUrl        string         `json:"link_url"`
+	RequireMedia   bool           `json:"require_media"`
+	Enabled        bool           `json:"enabled"`
+	Published      bool           `json:"published"`
+	PublishedAt    sql.NullTime   `json:"published_at"`
+	PublishedUri   sql.NullString `json:"published_uri"`
+	CreatedAt      time.Time      `json:"created_at"`
+	UpdatedAt      time.Time      `json:"updated_at"`
+}
+
+type PipelineBlockedDid struct {
+	PipelineID uuid.UUID `json:"pipeline_id"`
+	Did        string    `json:"did"`
+}
+
+type PipelineKeyword struct {
+	ID         uuid.UUID   `json:"id"`
+	PipelineID uuid.UUID   `json:"pipeline_id"`
+	Keyword    string      `json:"keyword"`
+	Type       KeywordType `json:"type"`
+	CreatedAt  time.Time   `json:"created_at"`
+}
+
+type PipelineLanguage struct {
+	PipelineID uuid.UUID `json:"pipeline_id"`
+	Language   string    `json:"language"`
+}
+
+type PipelineStat struct {
 	FeedName     string         `json:"feed_name"`
 	TotalViews   int64          `json:"total_views"`
 	LastViewedAt sql.NullString `json:"last_viewed_at"`
+	PipelineID   uuid.NullUUID  `json:"pipeline_id"`
 }
 
 type Post struct {
-	Uri       string `json:"uri"`
-	Cid       string `json:"cid"`
-	IndexedAt string `json:"indexed_at"`
-	FeedName  string `json:"feed_name"`
+	Uri        string        `json:"uri"`
+	Cid        string        `json:"cid"`
+	IndexedAt  string        `json:"indexed_at"`
+	FeedName   string        `json:"feed_name"`
+	PipelineID uuid.NullUUID `json:"pipeline_id"`
 }
 
 type SubState struct {
 	Service string `json:"service"`
 	Cursor  int64  `json:"cursor"`
+}
+
+type User struct {
+	ID           uuid.UUID `json:"id"`
+	Email        string    `json:"email"`
+	PasswordHash string    `json:"password_hash"`
+	DisplayName  string    `json:"display_name"`
+	Role         string    `json:"role"`
+	CreatedAt    time.Time `json:"created_at"`
+	UpdatedAt    time.Time `json:"updated_at"`
 }

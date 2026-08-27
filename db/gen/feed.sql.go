@@ -9,8 +9,27 @@ import (
 	"context"
 	"database/sql"
 
+	"github.com/google/uuid"
 	"github.com/lib/pq"
 )
+
+const backfillPostPipelineID = `-- name: BackfillPostPipelineID :execrows
+UPDATE post SET pipeline_id = $1
+WHERE feed_name = $2 AND pipeline_id IS NULL
+`
+
+type BackfillPostPipelineIDParams struct {
+	PipelineID uuid.NullUUID `json:"pipeline_id"`
+	FeedName   string        `json:"feed_name"`
+}
+
+func (q *Queries) BackfillPostPipelineID(ctx context.Context, arg BackfillPostPipelineIDParams) (int64, error) {
+	result, err := q.db.ExecContext(ctx, backfillPostPipelineID, arg.PipelineID, arg.FeedName)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected()
+}
 
 const deletePost = `-- name: DeletePost :exec
 DELETE FROM post WHERE uri = $1
@@ -27,6 +46,15 @@ DELETE FROM post WHERE uri = ANY($1::text[])
 
 func (q *Queries) DeletePosts(ctx context.Context, uris []string) error {
 	_, err := q.db.ExecContext(ctx, deletePosts, pq.Array(uris))
+	return err
+}
+
+const deletePostsByPipelineID = `-- name: DeletePostsByPipelineID :exec
+DELETE FROM post WHERE pipeline_id = $1
+`
+
+func (q *Queries) DeletePostsByPipelineID(ctx context.Context, pipelineID uuid.NullUUID) error {
+	_, err := q.db.ExecContext(ctx, deletePostsByPipelineID, pipelineID)
 	return err
 }
 
@@ -94,30 +122,108 @@ func (q *Queries) GetFeedPage(ctx context.Context, arg GetFeedPageParams) ([]Get
 	return items, nil
 }
 
+const getFeedPageByPipelineID = `-- name: GetFeedPageByPipelineID :many
+SELECT uri, cid, indexed_at FROM post
+WHERE pipeline_id = $1
+AND (
+    $2::text IS NULL
+    OR indexed_at < $2
+    OR (indexed_at = $2 AND cid < $3)
+)
+ORDER BY indexed_at DESC, cid DESC
+LIMIT $4
+`
+
+type GetFeedPageByPipelineIDParams struct {
+	PipelineID      uuid.NullUUID  `json:"pipeline_id"`
+	CursorIndexedAt sql.NullString `json:"cursor_indexed_at"`
+	CursorCid       sql.NullString `json:"cursor_cid"`
+	Limit           int32          `json:"limit"`
+}
+
+type GetFeedPageByPipelineIDRow struct {
+	Uri       string `json:"uri"`
+	Cid       string `json:"cid"`
+	IndexedAt string `json:"indexed_at"`
+}
+
+func (q *Queries) GetFeedPageByPipelineID(ctx context.Context, arg GetFeedPageByPipelineIDParams) ([]GetFeedPageByPipelineIDRow, error) {
+	rows, err := q.db.QueryContext(ctx, getFeedPageByPipelineID,
+		arg.PipelineID,
+		arg.CursorIndexedAt,
+		arg.CursorCid,
+		arg.Limit,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []GetFeedPageByPipelineIDRow
+	for rows.Next() {
+		var i GetFeedPageByPipelineIDRow
+		if err := rows.Scan(&i.Uri, &i.Cid, &i.IndexedAt); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const getFeedStats = `-- name: GetFeedStats :one
 SELECT feed_name, total_views, last_viewed_at
-FROM feed_stats
+FROM pipeline_stats
 WHERE feed_name = $1
 `
 
-func (q *Queries) GetFeedStats(ctx context.Context, feedName string) (FeedStat, error) {
+type GetFeedStatsRow struct {
+	FeedName     string         `json:"feed_name"`
+	TotalViews   int64          `json:"total_views"`
+	LastViewedAt sql.NullString `json:"last_viewed_at"`
+}
+
+func (q *Queries) GetFeedStats(ctx context.Context, feedName string) (GetFeedStatsRow, error) {
 	row := q.db.QueryRowContext(ctx, getFeedStats, feedName)
-	var i FeedStat
+	var i GetFeedStatsRow
 	err := row.Scan(&i.FeedName, &i.TotalViews, &i.LastViewedAt)
 	return i, err
 }
 
+const getPipelineStats = `-- name: GetPipelineStats :one
+SELECT feed_name, total_views, last_viewed_at, pipeline_id
+FROM pipeline_stats
+WHERE pipeline_id = $1
+`
+
+func (q *Queries) GetPipelineStats(ctx context.Context, pipelineID uuid.NullUUID) (PipelineStat, error) {
+	row := q.db.QueryRowContext(ctx, getPipelineStats, pipelineID)
+	var i PipelineStat
+	err := row.Scan(
+		&i.FeedName,
+		&i.TotalViews,
+		&i.LastViewedAt,
+		&i.PipelineID,
+	)
+	return i, err
+}
+
 const insertPost = `-- name: InsertPost :exec
-INSERT INTO post (uri, cid, indexed_at, feed_name)
-VALUES ($1, $2, $3, $4)
+INSERT INTO post (uri, cid, indexed_at, feed_name, pipeline_id)
+VALUES ($1, $2, $3, $4, $5)
 ON CONFLICT DO NOTHING
 `
 
 type InsertPostParams struct {
-	Uri       string `json:"uri"`
-	Cid       string `json:"cid"`
-	IndexedAt string `json:"indexed_at"`
-	FeedName  string `json:"feed_name"`
+	Uri        string        `json:"uri"`
+	Cid        string        `json:"cid"`
+	IndexedAt  string        `json:"indexed_at"`
+	FeedName   string        `json:"feed_name"`
+	PipelineID uuid.NullUUID `json:"pipeline_id"`
 }
 
 func (q *Queries) InsertPost(ctx context.Context, arg InsertPostParams) error {
@@ -126,25 +232,63 @@ func (q *Queries) InsertPost(ctx context.Context, arg InsertPostParams) error {
 		arg.Cid,
 		arg.IndexedAt,
 		arg.FeedName,
+		arg.PipelineID,
 	)
 	return err
 }
 
+const listPipelineStatsByUser = `-- name: ListPipelineStatsByUser :many
+SELECT ps.feed_name, ps.total_views, ps.last_viewed_at, ps.pipeline_id
+FROM pipeline_stats ps
+JOIN pipelines p ON p.id = ps.pipeline_id
+WHERE p.user_id = $1
+ORDER BY ps.total_views DESC
+`
+
+func (q *Queries) ListPipelineStatsByUser(ctx context.Context, userID uuid.UUID) ([]PipelineStat, error) {
+	rows, err := q.db.QueryContext(ctx, listPipelineStatsByUser, userID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []PipelineStat
+	for rows.Next() {
+		var i PipelineStat
+		if err := rows.Scan(
+			&i.FeedName,
+			&i.TotalViews,
+			&i.LastViewedAt,
+			&i.PipelineID,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const recordView = `-- name: RecordView :exec
-INSERT INTO feed_stats (feed_name, total_views, last_viewed_at)
-VALUES ($1, 1, $2)
+INSERT INTO pipeline_stats (feed_name, total_views, last_viewed_at, pipeline_id)
+VALUES ($1, 1, $2, $3)
 ON CONFLICT (feed_name) DO UPDATE SET
-    total_views = feed_stats.total_views + 1,
+    total_views = pipeline_stats.total_views + 1,
     last_viewed_at = excluded.last_viewed_at
 `
 
 type RecordViewParams struct {
 	FeedName     string         `json:"feed_name"`
 	LastViewedAt sql.NullString `json:"last_viewed_at"`
+	PipelineID   uuid.NullUUID  `json:"pipeline_id"`
 }
 
 func (q *Queries) RecordView(ctx context.Context, arg RecordViewParams) error {
-	_, err := q.db.ExecContext(ctx, recordView, arg.FeedName, arg.LastViewedAt)
+	_, err := q.db.ExecContext(ctx, recordView, arg.FeedName, arg.LastViewedAt, arg.PipelineID)
 	return err
 }
 

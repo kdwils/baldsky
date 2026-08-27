@@ -6,16 +6,45 @@ package gen
 
 import (
 	"context"
+
+	"github.com/google/uuid"
 )
 
 type Querier interface {
+	BackfillPostPipelineID(ctx context.Context, arg BackfillPostPipelineIDParams) (int64, error)
+	CreatePipeline(ctx context.Context, arg CreatePipelineParams) (Pipeline, error)
+	CreateUser(ctx context.Context, arg CreateUserParams) (User, error)
+	DeletePipeline(ctx context.Context, id uuid.UUID) error
+	DeletePipelineBlockedDIDs(ctx context.Context, pipelineID uuid.UUID) error
+	DeletePipelineKeywords(ctx context.Context, pipelineID uuid.UUID) error
+	DeletePipelineLanguages(ctx context.Context, pipelineID uuid.UUID) error
 	DeletePost(ctx context.Context, uri string) error
 	DeletePosts(ctx context.Context, uris []string) error
+	DeletePostsByPipelineID(ctx context.Context, pipelineID uuid.NullUUID) error
 	GetCursor(ctx context.Context, service string) (int64, error)
 	GetFeedPage(ctx context.Context, arg GetFeedPageParams) ([]GetFeedPageRow, error)
-	GetFeedStats(ctx context.Context, feedName string) (FeedStat, error)
+	GetFeedPageByPipelineID(ctx context.Context, arg GetFeedPageByPipelineIDParams) ([]GetFeedPageByPipelineIDRow, error)
+	GetFeedStats(ctx context.Context, feedName string) (GetFeedStatsRow, error)
+	GetPipeline(ctx context.Context, id uuid.UUID) (GetPipelineRow, error)
+	GetPipelineByUserAndShortName(ctx context.Context, arg GetPipelineByUserAndShortNameParams) (GetPipelineByUserAndShortNameRow, error)
+	GetPipelineStats(ctx context.Context, pipelineID uuid.NullUUID) (PipelineStat, error)
+	GetUserByEmail(ctx context.Context, email string) (User, error)
+	GetUserByID(ctx context.Context, id uuid.UUID) (User, error)
+	InsertPipelineBlockedDIDs(ctx context.Context, arg InsertPipelineBlockedDIDsParams) error
+	InsertPipelineKeywords(ctx context.Context, arg InsertPipelineKeywordsParams) error
+	InsertPipelineLanguages(ctx context.Context, arg InsertPipelineLanguagesParams) error
 	InsertPost(ctx context.Context, arg InsertPostParams) error
+	ListEnabledPipelines(ctx context.Context) ([]ListEnabledPipelinesRow, error)
+	ListPipelineBlockedDIDs(ctx context.Context, pipelineID uuid.UUID) ([]PipelineBlockedDid, error)
+	ListPipelineKeywords(ctx context.Context, pipelineID uuid.UUID) ([]PipelineKeyword, error)
+	ListPipelineLanguages(ctx context.Context, pipelineID uuid.UUID) ([]PipelineLanguage, error)
+	ListPipelineStatsByUser(ctx context.Context, userID uuid.UUID) ([]PipelineStat, error)
+	ListPipelinesByUser(ctx context.Context, userID uuid.UUID) ([]ListPipelinesByUserRow, error)
 	RecordView(ctx context.Context, arg RecordViewParams) error
+	SetPipelinePublished(ctx context.Context, arg SetPipelinePublishedParams) error
+	UpdatePipeline(ctx context.Context, arg UpdatePipelineParams) (Pipeline, error)
+	UpdateUserDisplayName(ctx context.Context, arg UpdateUserDisplayNameParams) error
+	UpdateUserPassword(ctx context.Context, arg UpdateUserPasswordParams) error
 	UpsertCursor(ctx context.Context, arg UpsertCursorParams) error
 }
 

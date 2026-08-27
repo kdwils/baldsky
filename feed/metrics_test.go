@@ -88,7 +88,7 @@ func TestGetFeedStats(t *testing.T) {
 		ctx := t.Context()
 
 		now := time.Now().UTC().Format(time.RFC3339)
-		q.EXPECT().GetFeedStats(ctx, "test-feed").Return(gen.FeedStat{
+		q.EXPECT().GetFeedStats(ctx, "test-feed").Return(gen.GetFeedStatsRow{
 			FeedName:   "test-feed",
 			TotalViews: 42,
 			LastViewedAt: sql.NullString{
@@ -115,7 +115,7 @@ func TestGetFeedStats(t *testing.T) {
 		ms := feed.NewMetricsService(q, 10)
 		ctx := t.Context()
 
-		q.EXPECT().GetFeedStats(ctx, "nonexistent").Return(gen.FeedStat{}, sql.ErrNoRows)
+		q.EXPECT().GetFeedStats(ctx, "nonexistent").Return(gen.GetFeedStatsRow{}, sql.ErrNoRows)
 
 		got, err := ms.GetFeedStats(ctx, "nonexistent")
 		require.Error(t, err)

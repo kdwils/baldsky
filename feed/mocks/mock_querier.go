@@ -13,6 +13,7 @@ import (
 	context "context"
 	reflect "reflect"
 
+	uuid "github.com/google/uuid"
 	gen "github.com/kdwils/baldsky/db/gen"
 	gomock "go.uber.org/mock/gomock"
 )
@@ -41,6 +42,107 @@ func (m *MockQuerier) EXPECT() *MockQuerierMockRecorder {
 	return m.recorder
 }
 
+// BackfillPostPipelineID mocks base method.
+func (m *MockQuerier) BackfillPostPipelineID(ctx context.Context, arg gen.BackfillPostPipelineIDParams) (int64, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "BackfillPostPipelineID", ctx, arg)
+	ret0, _ := ret[0].(int64)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// BackfillPostPipelineID indicates an expected call of BackfillPostPipelineID.
+func (mr *MockQuerierMockRecorder) BackfillPostPipelineID(ctx, arg any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "BackfillPostPipelineID", reflect.TypeOf((*MockQuerier)(nil).BackfillPostPipelineID), ctx, arg)
+}
+
+// CreatePipeline mocks base method.
+func (m *MockQuerier) CreatePipeline(ctx context.Context, arg gen.CreatePipelineParams) (gen.Pipeline, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "CreatePipeline", ctx, arg)
+	ret0, _ := ret[0].(gen.Pipeline)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// CreatePipeline indicates an expected call of CreatePipeline.
+func (mr *MockQuerierMockRecorder) CreatePipeline(ctx, arg any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreatePipeline", reflect.TypeOf((*MockQuerier)(nil).CreatePipeline), ctx, arg)
+}
+
+// CreateUser mocks base method.
+func (m *MockQuerier) CreateUser(ctx context.Context, arg gen.CreateUserParams) (gen.User, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "CreateUser", ctx, arg)
+	ret0, _ := ret[0].(gen.User)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// CreateUser indicates an expected call of CreateUser.
+func (mr *MockQuerierMockRecorder) CreateUser(ctx, arg any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateUser", reflect.TypeOf((*MockQuerier)(nil).CreateUser), ctx, arg)
+}
+
+// DeletePipeline mocks base method.
+func (m *MockQuerier) DeletePipeline(ctx context.Context, id uuid.UUID) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "DeletePipeline", ctx, id)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// DeletePipeline indicates an expected call of DeletePipeline.
+func (mr *MockQuerierMockRecorder) DeletePipeline(ctx, id any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeletePipeline", reflect.TypeOf((*MockQuerier)(nil).DeletePipeline), ctx, id)
+}
+
+// DeletePipelineBlockedDIDs mocks base method.
+func (m *MockQuerier) DeletePipelineBlockedDIDs(ctx context.Context, pipelineID uuid.UUID) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "DeletePipelineBlockedDIDs", ctx, pipelineID)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// DeletePipelineBlockedDIDs indicates an expected call of DeletePipelineBlockedDIDs.
+func (mr *MockQuerierMockRecorder) DeletePipelineBlockedDIDs(ctx, pipelineID any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeletePipelineBlockedDIDs", reflect.TypeOf((*MockQuerier)(nil).DeletePipelineBlockedDIDs), ctx, pipelineID)
+}
+
+// DeletePipelineKeywords mocks base method.
+func (m *MockQuerier) DeletePipelineKeywords(ctx context.Context, pipelineID uuid.UUID) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "DeletePipelineKeywords", ctx, pipelineID)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// DeletePipelineKeywords indicates an expected call of DeletePipelineKeywords.
+func (mr *MockQuerierMockRecorder) DeletePipelineKeywords(ctx, pipelineID any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeletePipelineKeywords", reflect.TypeOf((*MockQuerier)(nil).DeletePipelineKeywords), ctx, pipelineID)
+}
+
+// DeletePipelineLanguages mocks base method.
+func (m *MockQuerier) DeletePipelineLanguages(ctx context.Context, pipelineID uuid.UUID) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "DeletePipelineLanguages", ctx, pipelineID)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// DeletePipelineLanguages indicates an expected call of DeletePipelineLanguages.
+func (mr *MockQuerierMockRecorder) DeletePipelineLanguages(ctx, pipelineID any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeletePipelineLanguages", reflect.TypeOf((*MockQuerier)(nil).DeletePipelineLanguages), ctx, pipelineID)
+}
+
 // DeletePost mocks base method.
 func (m *MockQuerier) DeletePost(ctx context.Context, uri string) error {
 	m.ctrl.T.Helper()
@@ -67,6 +169,20 @@ func (m *MockQuerier) DeletePosts(ctx context.Context, uris []string) error {
 func (mr *MockQuerierMockRecorder) DeletePosts(ctx, uris any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeletePosts", reflect.TypeOf((*MockQuerier)(nil).DeletePosts), ctx, uris)
+}
+
+// DeletePostsByPipelineID mocks base method.
+func (m *MockQuerier) DeletePostsByPipelineID(ctx context.Context, pipelineID uuid.NullUUID) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "DeletePostsByPipelineID", ctx, pipelineID)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// DeletePostsByPipelineID indicates an expected call of DeletePostsByPipelineID.
+func (mr *MockQuerierMockRecorder) DeletePostsByPipelineID(ctx, pipelineID any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeletePostsByPipelineID", reflect.TypeOf((*MockQuerier)(nil).DeletePostsByPipelineID), ctx, pipelineID)
 }
 
 // GetCursor mocks base method.
@@ -99,11 +215,26 @@ func (mr *MockQuerierMockRecorder) GetFeedPage(ctx, arg any) *gomock.Call {
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetFeedPage", reflect.TypeOf((*MockQuerier)(nil).GetFeedPage), ctx, arg)
 }
 
+// GetFeedPageByPipelineID mocks base method.
+func (m *MockQuerier) GetFeedPageByPipelineID(ctx context.Context, arg gen.GetFeedPageByPipelineIDParams) ([]gen.GetFeedPageByPipelineIDRow, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetFeedPageByPipelineID", ctx, arg)
+	ret0, _ := ret[0].([]gen.GetFeedPageByPipelineIDRow)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetFeedPageByPipelineID indicates an expected call of GetFeedPageByPipelineID.
+func (mr *MockQuerierMockRecorder) GetFeedPageByPipelineID(ctx, arg any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetFeedPageByPipelineID", reflect.TypeOf((*MockQuerier)(nil).GetFeedPageByPipelineID), ctx, arg)
+}
+
 // GetFeedStats mocks base method.
-func (m *MockQuerier) GetFeedStats(ctx context.Context, feedName string) (gen.FeedStat, error) {
+func (m *MockQuerier) GetFeedStats(ctx context.Context, feedName string) (gen.GetFeedStatsRow, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "GetFeedStats", ctx, feedName)
-	ret0, _ := ret[0].(gen.FeedStat)
+	ret0, _ := ret[0].(gen.GetFeedStatsRow)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -112,6 +243,123 @@ func (m *MockQuerier) GetFeedStats(ctx context.Context, feedName string) (gen.Fe
 func (mr *MockQuerierMockRecorder) GetFeedStats(ctx, feedName any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetFeedStats", reflect.TypeOf((*MockQuerier)(nil).GetFeedStats), ctx, feedName)
+}
+
+// GetPipeline mocks base method.
+func (m *MockQuerier) GetPipeline(ctx context.Context, id uuid.UUID) (gen.GetPipelineRow, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetPipeline", ctx, id)
+	ret0, _ := ret[0].(gen.GetPipelineRow)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetPipeline indicates an expected call of GetPipeline.
+func (mr *MockQuerierMockRecorder) GetPipeline(ctx, id any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetPipeline", reflect.TypeOf((*MockQuerier)(nil).GetPipeline), ctx, id)
+}
+
+// GetPipelineByUserAndShortName mocks base method.
+func (m *MockQuerier) GetPipelineByUserAndShortName(ctx context.Context, arg gen.GetPipelineByUserAndShortNameParams) (gen.GetPipelineByUserAndShortNameRow, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetPipelineByUserAndShortName", ctx, arg)
+	ret0, _ := ret[0].(gen.GetPipelineByUserAndShortNameRow)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetPipelineByUserAndShortName indicates an expected call of GetPipelineByUserAndShortName.
+func (mr *MockQuerierMockRecorder) GetPipelineByUserAndShortName(ctx, arg any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetPipelineByUserAndShortName", reflect.TypeOf((*MockQuerier)(nil).GetPipelineByUserAndShortName), ctx, arg)
+}
+
+// GetPipelineStats mocks base method.
+func (m *MockQuerier) GetPipelineStats(ctx context.Context, pipelineID uuid.NullUUID) (gen.PipelineStat, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetPipelineStats", ctx, pipelineID)
+	ret0, _ := ret[0].(gen.PipelineStat)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetPipelineStats indicates an expected call of GetPipelineStats.
+func (mr *MockQuerierMockRecorder) GetPipelineStats(ctx, pipelineID any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetPipelineStats", reflect.TypeOf((*MockQuerier)(nil).GetPipelineStats), ctx, pipelineID)
+}
+
+// GetUserByEmail mocks base method.
+func (m *MockQuerier) GetUserByEmail(ctx context.Context, email string) (gen.User, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetUserByEmail", ctx, email)
+	ret0, _ := ret[0].(gen.User)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetUserByEmail indicates an expected call of GetUserByEmail.
+func (mr *MockQuerierMockRecorder) GetUserByEmail(ctx, email any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUserByEmail", reflect.TypeOf((*MockQuerier)(nil).GetUserByEmail), ctx, email)
+}
+
+// GetUserByID mocks base method.
+func (m *MockQuerier) GetUserByID(ctx context.Context, id uuid.UUID) (gen.User, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetUserByID", ctx, id)
+	ret0, _ := ret[0].(gen.User)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetUserByID indicates an expected call of GetUserByID.
+func (mr *MockQuerierMockRecorder) GetUserByID(ctx, id any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUserByID", reflect.TypeOf((*MockQuerier)(nil).GetUserByID), ctx, id)
+}
+
+// InsertPipelineBlockedDIDs mocks base method.
+func (m *MockQuerier) InsertPipelineBlockedDIDs(ctx context.Context, arg gen.InsertPipelineBlockedDIDsParams) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "InsertPipelineBlockedDIDs", ctx, arg)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// InsertPipelineBlockedDIDs indicates an expected call of InsertPipelineBlockedDIDs.
+func (mr *MockQuerierMockRecorder) InsertPipelineBlockedDIDs(ctx, arg any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "InsertPipelineBlockedDIDs", reflect.TypeOf((*MockQuerier)(nil).InsertPipelineBlockedDIDs), ctx, arg)
+}
+
+// InsertPipelineKeywords mocks base method.
+func (m *MockQuerier) InsertPipelineKeywords(ctx context.Context, arg gen.InsertPipelineKeywordsParams) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "InsertPipelineKeywords", ctx, arg)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// InsertPipelineKeywords indicates an expected call of InsertPipelineKeywords.
+func (mr *MockQuerierMockRecorder) InsertPipelineKeywords(ctx, arg any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "InsertPipelineKeywords", reflect.TypeOf((*MockQuerier)(nil).InsertPipelineKeywords), ctx, arg)
+}
+
+// InsertPipelineLanguages mocks base method.
+func (m *MockQuerier) InsertPipelineLanguages(ctx context.Context, arg gen.InsertPipelineLanguagesParams) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "InsertPipelineLanguages", ctx, arg)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// InsertPipelineLanguages indicates an expected call of InsertPipelineLanguages.
+func (mr *MockQuerierMockRecorder) InsertPipelineLanguages(ctx, arg any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "InsertPipelineLanguages", reflect.TypeOf((*MockQuerier)(nil).InsertPipelineLanguages), ctx, arg)
 }
 
 // InsertPost mocks base method.
@@ -128,6 +376,96 @@ func (mr *MockQuerierMockRecorder) InsertPost(ctx, arg any) *gomock.Call {
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "InsertPost", reflect.TypeOf((*MockQuerier)(nil).InsertPost), ctx, arg)
 }
 
+// ListEnabledPipelines mocks base method.
+func (m *MockQuerier) ListEnabledPipelines(ctx context.Context) ([]gen.ListEnabledPipelinesRow, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ListEnabledPipelines", ctx)
+	ret0, _ := ret[0].([]gen.ListEnabledPipelinesRow)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListEnabledPipelines indicates an expected call of ListEnabledPipelines.
+func (mr *MockQuerierMockRecorder) ListEnabledPipelines(ctx any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListEnabledPipelines", reflect.TypeOf((*MockQuerier)(nil).ListEnabledPipelines), ctx)
+}
+
+// ListPipelineBlockedDIDs mocks base method.
+func (m *MockQuerier) ListPipelineBlockedDIDs(ctx context.Context, pipelineID uuid.UUID) ([]gen.PipelineBlockedDid, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ListPipelineBlockedDIDs", ctx, pipelineID)
+	ret0, _ := ret[0].([]gen.PipelineBlockedDid)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListPipelineBlockedDIDs indicates an expected call of ListPipelineBlockedDIDs.
+func (mr *MockQuerierMockRecorder) ListPipelineBlockedDIDs(ctx, pipelineID any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListPipelineBlockedDIDs", reflect.TypeOf((*MockQuerier)(nil).ListPipelineBlockedDIDs), ctx, pipelineID)
+}
+
+// ListPipelineKeywords mocks base method.
+func (m *MockQuerier) ListPipelineKeywords(ctx context.Context, pipelineID uuid.UUID) ([]gen.PipelineKeyword, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ListPipelineKeywords", ctx, pipelineID)
+	ret0, _ := ret[0].([]gen.PipelineKeyword)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListPipelineKeywords indicates an expected call of ListPipelineKeywords.
+func (mr *MockQuerierMockRecorder) ListPipelineKeywords(ctx, pipelineID any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListPipelineKeywords", reflect.TypeOf((*MockQuerier)(nil).ListPipelineKeywords), ctx, pipelineID)
+}
+
+// ListPipelineLanguages mocks base method.
+func (m *MockQuerier) ListPipelineLanguages(ctx context.Context, pipelineID uuid.UUID) ([]gen.PipelineLanguage, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ListPipelineLanguages", ctx, pipelineID)
+	ret0, _ := ret[0].([]gen.PipelineLanguage)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListPipelineLanguages indicates an expected call of ListPipelineLanguages.
+func (mr *MockQuerierMockRecorder) ListPipelineLanguages(ctx, pipelineID any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListPipelineLanguages", reflect.TypeOf((*MockQuerier)(nil).ListPipelineLanguages), ctx, pipelineID)
+}
+
+// ListPipelineStatsByUser mocks base method.
+func (m *MockQuerier) ListPipelineStatsByUser(ctx context.Context, userID uuid.UUID) ([]gen.PipelineStat, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ListPipelineStatsByUser", ctx, userID)
+	ret0, _ := ret[0].([]gen.PipelineStat)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListPipelineStatsByUser indicates an expected call of ListPipelineStatsByUser.
+func (mr *MockQuerierMockRecorder) ListPipelineStatsByUser(ctx, userID any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListPipelineStatsByUser", reflect.TypeOf((*MockQuerier)(nil).ListPipelineStatsByUser), ctx, userID)
+}
+
+// ListPipelinesByUser mocks base method.
+func (m *MockQuerier) ListPipelinesByUser(ctx context.Context, userID uuid.UUID) ([]gen.ListPipelinesByUserRow, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ListPipelinesByUser", ctx, userID)
+	ret0, _ := ret[0].([]gen.ListPipelinesByUserRow)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListPipelinesByUser indicates an expected call of ListPipelinesByUser.
+func (mr *MockQuerierMockRecorder) ListPipelinesByUser(ctx, userID any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListPipelinesByUser", reflect.TypeOf((*MockQuerier)(nil).ListPipelinesByUser), ctx, userID)
+}
+
 // RecordView mocks base method.
 func (m *MockQuerier) RecordView(ctx context.Context, arg gen.RecordViewParams) error {
 	m.ctrl.T.Helper()
@@ -140,6 +478,63 @@ func (m *MockQuerier) RecordView(ctx context.Context, arg gen.RecordViewParams) 
 func (mr *MockQuerierMockRecorder) RecordView(ctx, arg any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RecordView", reflect.TypeOf((*MockQuerier)(nil).RecordView), ctx, arg)
+}
+
+// SetPipelinePublished mocks base method.
+func (m *MockQuerier) SetPipelinePublished(ctx context.Context, arg gen.SetPipelinePublishedParams) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "SetPipelinePublished", ctx, arg)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// SetPipelinePublished indicates an expected call of SetPipelinePublished.
+func (mr *MockQuerierMockRecorder) SetPipelinePublished(ctx, arg any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetPipelinePublished", reflect.TypeOf((*MockQuerier)(nil).SetPipelinePublished), ctx, arg)
+}
+
+// UpdatePipeline mocks base method.
+func (m *MockQuerier) UpdatePipeline(ctx context.Context, arg gen.UpdatePipelineParams) (gen.Pipeline, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "UpdatePipeline", ctx, arg)
+	ret0, _ := ret[0].(gen.Pipeline)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// UpdatePipeline indicates an expected call of UpdatePipeline.
+func (mr *MockQuerierMockRecorder) UpdatePipeline(ctx, arg any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdatePipeline", reflect.TypeOf((*MockQuerier)(nil).UpdatePipeline), ctx, arg)
+}
+
+// UpdateUserDisplayName mocks base method.
+func (m *MockQuerier) UpdateUserDisplayName(ctx context.Context, arg gen.UpdateUserDisplayNameParams) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "UpdateUserDisplayName", ctx, arg)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// UpdateUserDisplayName indicates an expected call of UpdateUserDisplayName.
+func (mr *MockQuerierMockRecorder) UpdateUserDisplayName(ctx, arg any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateUserDisplayName", reflect.TypeOf((*MockQuerier)(nil).UpdateUserDisplayName), ctx, arg)
+}
+
+// UpdateUserPassword mocks base method.
+func (m *MockQuerier) UpdateUserPassword(ctx context.Context, arg gen.UpdateUserPasswordParams) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "UpdateUserPassword", ctx, arg)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// UpdateUserPassword indicates an expected call of UpdateUserPassword.
+func (mr *MockQuerierMockRecorder) UpdateUserPassword(ctx, arg any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateUserPassword", reflect.TypeOf((*MockQuerier)(nil).UpdateUserPassword), ctx, arg)
 }
 
 // UpsertCursor mocks base method.

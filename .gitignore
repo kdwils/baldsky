@@ -1,2 +1,4 @@
 docs
 config.yaml
+*.html
+SAAS_PLAN.md
